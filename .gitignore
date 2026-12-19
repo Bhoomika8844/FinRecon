@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+backend/storage/chroma_db/
+backend/uploads/
+.vscode/
+
+backend/requirements-local.txt
+
+backend/storage/documents/

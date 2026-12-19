@@ -1,0 +1,259 @@
+
+@import "tailwindcss";
+
+/* FINRECON THEME */
+
+:root {
+  color-scheme: light;
+
+  --fr-bg: #ffffff;
+  --fr-surface: #ffffff;
+  --fr-section: #f5f7fb;
+  --fr-text: #142744;
+  --fr-muted: #64748b;
+  --fr-border: #e2e8f0;
+  --fr-primary: #1d4ed8;
+  --fr-primary-dark: #173b78;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --fr-bg: #0b1628;
+  --fr-surface: #111f33;
+  --fr-section: #0e1a2c;
+  --fr-text: #f1f5f9;
+  --fr-muted: #a5b4c7;
+  --fr-border: #27384f;
+  --fr-primary: #60a5fa;
+  --fr-primary-dark: #1e40af;
+}
+
+/* GLOBAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--fr-bg);
+  color: var(--fr-text);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #142744;
+}
+
+/* NAVIGATION */
+
+.nav-link {
+  color: var(--fr-muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #2563eb;
+}
+
+/* THEME BUTTON */
+
+.theme-button {
+  display: flex;
+  height: 42px;
+  width: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fr-border);
+  border-radius: 12px;
+  background: var(--fr-surface);
+  color: var(--fr-text);
+  transition: all 0.2s ease;
+}
+
+.theme-button:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #1d4ed8;
+  border-radius: 12px;
+  background: #1d4ed8;
+  padding: 13px 21px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  border-color: #1e40af;
+  background: #1e40af;
+  box-shadow: 0 10px 25px rgb(29 78 216 / 18%);
+}
+
+/* SECONDARY BUTTON */
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fr-border);
+  border-radius: 12px;
+  background: var(--fr-surface);
+  padding: 13px 21px;
+  color: var(--fr-text);
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.secondary-button:hover {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* SECTION STYLES */
+
+.section-padding {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.section-heading {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.section-description {
+  margin-top: 20px;
+  color: var(--fr-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* FEATURE CARDS */
+
+.feature-card {
+  min-height: 255px;
+  border: 1px solid var(--fr-border);
+  border-radius: 20px;
+  background: var(--fr-surface);
+  padding: 28px;
+  transition: all 0.25s ease;
+  animation: fadeUp 0.5s ease both;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #bfdbfe;
+  box-shadow: 0 18px 40px rgb(15 42 90 / 7%);
+}
+
+/* WORKFLOW CARDS */
+
+.workflow-card {
+  border: 1px solid var(--fr-border);
+  border-radius: 20px;
+  background: var(--fr-surface);
+  padding: 26px;
+  transition: all 0.25s ease;
+}
+
+.workflow-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfdbfe;
+  box-shadow: 0 15px 35px rgb(15 42 90 / 7%);
+}
+
+/* BENEFIT CARDS */
+
+.benefit-card {
+  border: 1px solid var(--fr-border);
+  border-radius: 20px;
+  background: var(--fr-surface);
+  padding: 30px;
+  transition: all 0.25s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfdbfe;
+  box-shadow: 0 15px 35px rgb(15 42 90 / 7%);
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 490px;
+  object-fit: cover;
+  object-position: center;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  .hero-image {
+    height: 440px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-padding {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .hero-image {
+    height: 340px;
+  }
+}
