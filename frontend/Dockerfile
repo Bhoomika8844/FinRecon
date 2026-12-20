@@ -4,7 +4,7 @@ FROM node:22-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm install --fetch-retries=5 --fetch-timeout=300000
 
 COPY . .
 RUN npm run build
